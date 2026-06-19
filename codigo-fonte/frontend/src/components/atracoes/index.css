@@ -1,0 +1,86 @@
+.lp-atrativos {
+    padding: 64px 80px;
+    background: #234F32;
+}
+.lp-atrativos-inner {
+    display: flex; 
+    gap: 72px; 
+    align-items: flex-start;
+    max-width: 1040px; 
+    margin: 0 auto; 
+    flex-wrap: wrap;
+}
+.lp-atrativos-img {
+    flex: 0 0 380px; 
+    height: 555px; 
+    border-radius: 16px; 
+    overflow: hidden;
+    position: relative;
+}
+.lp-atrativos-img-inner {
+    width: 100%;
+    height: 100%; 
+    background-size: cover; 
+    background-position: center;
+}
+.lp-atrativos-content { 
+    flex: 1; 
+    min-width: 300px; 
+    padding-top: 8px; 
+}
+.atr-main-title {
+    font-family: 'Noto Serif', serif;
+    font-size: 54px; 
+    font-weight: 500; 
+    color: var(--gold-light);
+    line-height: 1.15; 
+    margin-bottom: 20px;
+}
+.atr-lead {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px; 
+    font-weight: 400; 
+    color: rgba(255,255,255,0.78);
+    line-height: 1.75; 
+    margin-bottom: 40px; 
+    
+    max-width: 360px;
+}
+.lp-atrativo-item {
+    display: flex; 
+    gap: 14px; 
+    
+    align-items: flex-start;
+    margin-bottom: 32px;
+
+}
+.lp-atrativo-item:last-child { 
+    margin-bottom: 0; 
+}
+.lp-atrativo-icon {
+    width: 32px; 
+    height: 32px; 
+    flex-shrink: 0;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-size: 24px; 
+    margin-top: 1px;
+}
+.lp-atrativo-text h4 {
+    font-family: 'Noto Serif', serif;
+    font-size: 20px; 
+    font-weight: 500; 
+    color: var(--gold-light); 
+    margin-bottom: 6px;
+}
+  
+.lp-atrativo-text p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px; 
+    font-weight: 400; 
+    color: rgba(255,255,255,0.65); 
+    line-height: 1.6;
+    max-width: 340px;
+}
+ 

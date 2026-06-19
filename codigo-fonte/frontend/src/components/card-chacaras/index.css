@@ -1,0 +1,223 @@
+.section-chacaras {
+    padding: 6.4rem 10.8rem;
+}
+
+.section-chacaras .title {
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 500;
+    font-family: var(--font-title);
+    color: var(--color-text-title);
+    padding-bottom: 4.2rem;
+    text-align: center;
+
+    &::after{
+        content: "";
+        display: block;
+        width: 6rem;
+        height: 0.4rem;
+        margin: 0.8rem auto 0;
+
+        background-color: var(--color-btn);
+        border-radius: 4rem;
+    }
+}
+
+.carousel {
+    display: flex;
+    align-items: stretch;
+    gap: 1.2rem;
+}
+
+.carousel-arrow {
+    flex-shrink: 0;
+    width: 3.2rem;
+    background: transparent;
+    border: 1px solid var(--color-btn);
+    border-radius: 0.8rem;
+    color: var(--color-btn);
+    font-size: 2.8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    align-self: center;
+}
+
+.carousel-arrow:hover:not(:disabled) {
+    background: var(--color-btn);
+    color: var(--color-text-btn-hover);
+}
+
+.carousel-arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+}
+
+.carousel-dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    border: 1px solid var(--color-btn);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s;
+}
+
+.carousel-dot--active {
+    background: var(--color-btn);
+}
+
+.cards {
+    display: flex;
+    gap: 2.4rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.cards--triple .card-chacara {
+    flex: 0 0 calc(33.333% - 1.6rem);
+    width: calc(33.333% - 1.6rem);
+}
+
+.card-chacara {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 calc(50% - 1.2rem);
+    width: calc(50% - 1.2rem);
+    min-width: 0;
+    border: 1px solid var(--color-btn);
+    border-radius: 1.6rem;
+
+
+    .card-chacara-img {
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 1.6rem 1.6rem 0 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 60%);
+        }
+    }
+
+    .chacara-img{
+        width: 100%;
+        height: 20rem;
+        object-fit: cover;
+        border-radius: 1.6rem 1.6rem 0 0;
+        display: block;
+    }
+
+    .chacara-img-placeholder {
+        width: 100%;
+        height: 20rem;
+        border-radius: 1.6rem 1.6rem 0 0;
+        background: #e8e8e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-body);
+        font-size: 1.4rem;
+        color: #888;
+    }
+
+    .chacara-title {
+        position: absolute;
+        bottom: 1.6rem;
+        left: 2.4rem;
+        z-index: 1;
+        font-size: 2.4rem;
+        font-weight: 400;
+        font-family: var(--font-title);
+        color: var(--color-text-title);
+    }
+
+    .card-chacara-info {
+        padding: 2.4rem 1.2rem;
+
+        .chacara-description{
+            font-size: 16px;
+            font-family: var(--font-body);
+            color: var(--color-text-body);
+            padding-bottom: 2.4rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-chacara-icons{
+            display: flex;
+            gap: 1.8rem;
+
+            .icon-item{
+                display: flex;
+                gap: 13rem;
+            }
+        }
+
+        .card-chacara-prices {
+            display: flex;
+            gap: 1.6rem;
+            flex-wrap: wrap;
+            margin-top: 1.6rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+
+            .price-item {
+                display: flex;
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+
+            .price-period {
+                font-size: 1.1rem;
+                font-family: var(--font-body);
+                color: var(--color-text-body);
+                opacity: 0.75;
+            }
+
+            .price-value {
+                font-size: 1.6rem;
+                font-family: var(--font-title);
+                font-weight: 600;
+                color: var(--color-btn);
+            }
+        }
+    }
+
+    .btn-detalhes{
+        display: inline-block;
+        width: calc(100% - 2.4rem);
+        padding: 0.8rem 2.4rem;
+        margin: auto 1.2rem 1.2rem;
+
+        color: var(--color-btn);
+        font-size: 16px;
+        font-family: var(--font-body);
+        font-weight: 500;
+
+        border-radius: .8rem;
+        border: 1px solid var(--color-btn);
+        background-color: transparent;
+
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+            color:var( --color-text-btn-hover);
+            font-weight: 600;
+            background-color: #b38e3c; /* Cor mais escura para hover */
+        }
+    }
+
+}

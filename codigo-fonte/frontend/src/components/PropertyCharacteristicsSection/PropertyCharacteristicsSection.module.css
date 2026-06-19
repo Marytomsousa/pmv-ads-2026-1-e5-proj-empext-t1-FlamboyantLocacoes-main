@@ -1,0 +1,165 @@
+/* ── Card ────────────────────────────────────────── */
+.wrap {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+/* ── Cabeçalho ───────────────────────────────────── */
+.header { margin-bottom: 20px; }
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  width: 38px;
+  height: 38px;
+  background: #e8f5e9;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #222;
+  margin: 0 0 2px;
+}
+
+.sub {
+  font-size: 0.78rem;
+  color: #888;
+  margin: 0;
+}
+
+/* ── Grade de contadores ─────────────────────────── */
+.countersGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* ── Card individual do contador ─────────────────── */
+.counterCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fafafa;
+}
+
+.counterIcon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.counterInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.counterLabel {
+  font-size: 0.72rem;
+  color: #888;
+  white-space: nowrap;
+}
+
+.counterValue {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #222;
+  line-height: 1.2;
+}
+
+/* ── Botões − e + ────────────────────────────────── */
+.counterControls {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.counterBtn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #444;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.counterBtn:hover:not(:disabled) {
+  border-color: #1b5e20;
+  color: #1b5e20;
+  background: #f0f7f0;
+}
+
+.counterBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ── Campos de texto ─────────────────────────────── */
+.textFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #666;
+}
+
+.input {
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  color: #222;
+  outline: none;
+  font-family: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.input:focus { border-color: #1b5e20; }
+
+/* ── Responsivo ──────────────────────────────────── */
+@media (max-width: 860px) {
+  .countersGrid { grid-template-columns: repeat(2, 1fr); }
+  .textFields   { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .countersGrid { grid-template-columns: 1fr; }
+}

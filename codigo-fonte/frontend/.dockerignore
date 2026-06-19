@@ -1,0 +1,29 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build artifacts (recriados no Dockerfile via npm run build)
+dist/
+.vite/
+build/
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Git, docs e CI
+.git/
+.gitignore
+.github/
+*.md
+README*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,78 @@
+.lp-como {
+    padding: 96px 48px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      linear-gradient(180deg, #faf6ef 0%, #f3ede2 100%);
+}
+.section-tag {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+}
+.section-title {
+    font-family: var(--font-title), serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 500;
+    color: #234F32;
+    margin-bottom: 6.4rem;
+}
+.lp-steps {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 86rem;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+.lp-step {
+    flex: 1;
+    min-width: 16rem;
+    padding: 0 2.4rem;
+    position: relative;
+}
+.lp-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 26px;
+    right: 0;
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, var(--gold-light), transparent);
+}
+.step-num {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: var(--font-title), serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0 auto 1.8rem;
+    padding-bottom: 12px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+}
+.lp-step h4 {
+    font-family: var( --font-body), sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1c1c1c;
+    margin-bottom: 1rem;
+}
+.lp-step p {
+    font-family: var( --font-body), sans-serif;
+    font-size: 16px;
+    color: #4a4a3a;
+    line-height: 1.6;
+    font-weight: 300;
+}

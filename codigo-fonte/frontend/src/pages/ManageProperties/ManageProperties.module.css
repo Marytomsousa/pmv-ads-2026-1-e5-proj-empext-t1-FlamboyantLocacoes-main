@@ -1,0 +1,514 @@
+/* ── Layout ───────────────────────────────────────── */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f0f2f0;
+  font-family: 'Inter', sans-serif;
+}
+
+.main {
+  flex: 1;
+  margin-left: 314px;
+  padding: 32px 32px 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+/* ── Cabeçalho ───────────────────────────────────── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1b5e20;
+  margin: 0 0 4px;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #777;
+  margin: 0;
+}
+
+/* ── Botões principais ───────────────────────────── */
+.btnNova {
+  background: #1b5e20;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.btnNova:hover {
+  background: #2e7d32;
+}
+
+/* ── Estados da página ───────────────────────────── */
+.state {
+  color: #888;
+  text-align: center;
+  margin-top: 60px;
+}
+
+.errorState {
+  color: #c62828;
+  text-align: center;
+  margin-top: 60px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 80px;
+  color: #888;
+}
+
+/* ── Workspace (abas + conteúdo + rodapé) ────────── */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Tab bar ─────────────────────────────────────── */
+.tabBar {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid #dde3dd;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabBar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: 4px 4px 0 0;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.tab:hover {
+  color: #2e7d32;
+  background: #f5f9f5;
+}
+
+.tabActive {
+  color: #1b5e20;
+  font-weight: 700;
+  border-bottom-color: #1b5e20;
+  background: #fff;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.badgeAtiva {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.badgeInativa {
+  background: #fdecea;
+  color: #c62828;
+}
+
+/* ── Área de conteúdo ────────────────────────────── */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 0 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.placeholder {
+  text-align: center;
+  color: #bbb;
+  margin-top: 60px;
+}
+
+/* ── Rodapé fixo ─────────────────────────────────── */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 314px;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid #e0e0e0;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ── Toast de sucesso ────────────────────────────── */
+.toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1b5e20;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 14px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toastVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toastIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.saveError {
+  font-size: 0.82rem;
+  color: #c62828;
+  max-width: 260px;
+  text-align: right;
+}
+
+.btnDiscard {
+  background: #fff;
+  color: #555;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btnDiscard:hover:not(:disabled) {
+  border-color: #888;
+  color: #222;
+}
+
+.btnDiscard:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btnSave {
+  background: #1b5e20;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btnSave:hover:not(:disabled) {
+  background: #2e7d32;
+}
+
+.btnSave:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ── Modal — Nova Chácara ────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.modalTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1b5e20;
+  margin: 0 0 6px;
+}
+
+.modalSub {
+  font-size: 0.85rem;
+  color: #777;
+  margin: 0 0 24px;
+}
+
+.modalLabel {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.modalInput {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.modalInput:focus {
+  border-color: #1b5e20;
+}
+
+.modalError {
+  font-size: 0.82rem;
+  color: #c62828;
+  margin: 6px 0 0;
+}
+
+.uploadBtn {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px dashed #bbb;
+  border-radius: 8px;
+  background: #fafafa;
+  color: #555;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.uploadBtn:hover:not(:disabled) {
+  border-color: #1b5e20;
+  color: #1b5e20;
+  background: #f0f6f0;
+}
+
+.uploadBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.imagePreview {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.imagePreview img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.changeImageBtn {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.changeImageBtn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.changeImageBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btnDelete {
+  background: #c62828;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btnDelete:hover:not(:disabled) {
+  background: #b71c1c;
+}
+
+.btnDelete:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ── Seções (usadas pelas seções filhas) ─────────── */
+.section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sectionTitle h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+.sectionTitle p {
+  font-size: 0.78rem;
+  color: #888;
+  margin: 2px 0 0;
+}
+
+.sectionIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #e8f5e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ── Responsivo ──────────────────────────────────── */
+@media (max-width: 1023px) {
+  .main {
+    margin-left: 72px;
+  }
+
+  .footer {
+    left: 72px;
+  }
+}
+
+@media (max-width: 767px) {
+  .main {
+    margin-left: 0;
+    padding: 72px 16px 0;
+  }
+
+  .footer {
+    left: 0;
+    padding: 12px 16px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btnNova {
+    width: 100%;
+    text-align: center;
+  }
+}

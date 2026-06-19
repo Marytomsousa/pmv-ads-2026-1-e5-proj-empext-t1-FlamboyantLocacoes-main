@@ -1,0 +1,125 @@
+.card {
+  background: #EBEBEA;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  min-height: 120px;
+  max-width: 912px;
+  width: 100%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.13);
+}
+
+.dateBox {
+  background: #234F32;
+  min-width: 100px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0 16px 24px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  padding: 8px 16px;
+}
+
+.monthAbbr {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #C8A84B;
+  line-height: 1;
+}
+
+.dayNumber {
+  font-family: 'Inter', sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #EDEBE4;
+  line-height: 1.1;
+}
+
+.info {
+  flex: 1;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.title {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.detail {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555555;
+  margin: 0;
+}
+
+.rightSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px 24px 16px 0;
+  flex-shrink: 0;
+}
+
+.alterarBtn {
+  background: transparent;
+  border: 1px solid #5A5A5A;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1B4332;
+  padding: 6px 16px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.alterarBtn:hover {
+  background: rgba(27, 67, 50, 0.07);
+  border-color: #1B4332;
+}
+
+@media (max-width: 640px) {
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: auto;
+    padding-bottom: 16px;
+  }
+
+  .dateBox {
+    margin: 16px 0 0 16px;
+    min-width: 72px;
+    min-height: 64px;
+  }
+
+  .dayNumber {
+    font-size: 28px;
+  }
+
+  .info {
+    padding: 12px 16px 0;
+  }
+
+  .rightSection {
+    padding: 12px 16px 0;
+    align-items: flex-start;
+  }
+}

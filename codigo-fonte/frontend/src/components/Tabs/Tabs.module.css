@@ -1,0 +1,44 @@
+.tabBar {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 24px;
+  align-items: flex-end;
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 0 0 8px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #777777;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.tab:hover {
+  color: #4B5563;
+}
+
+.tabActive {
+  color: #234F32;
+}
+
+.tabActive::after {
+  background: #C8A951;
+}

@@ -1,0 +1,135 @@
+.lp-hero {
+    
+    position: relative; 
+    height: 100vh; 
+    min-height: 600px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    overflow: hidden;
+}
+.lp-hero-bg {
+    position: absolute; 
+    inset: 0;
+   
+    background-size: cover;
+    background-position: center 40%;
+   
+}
+.lp-hero-overlay {
+    position: absolute; 
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 57% 52%, rgba(255,180,30,0.12) 0%, transparent 35%),
+      linear-gradient(to bottom, rgba(5,10,5,0.25) 0%, rgba(5,10,5,0.5) 100%);
+}
+.lp-hero-sun {
+    position: absolute; 
+    top: 51%; 
+    left: 57%;
+    width: 160px; 
+    height: 160px;
+    background: radial-gradient(circle, rgba(255,210,60,0.3) 0%, rgba(201,168,76,0.1) 40%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse-sun 4s ease-in-out infinite alternate;
+    transform: translate(-50%, -50%);
+}
+@keyframes pulse-sun { 
+    from { 
+        transform: scale(1); 
+        opacity: 0.7; 
+    } 
+    to { 
+        transform: scale(1.2); 
+        opacity: 1; 
+    } 
+}
+@keyframes fadeUp { 
+    from { 
+        opacity: 0; 
+        transform: translateY(32px); 
+    } 
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    } 
+}
+
+ 
+.lp-hero-content {
+    position: relative; 
+    text-align: center; 
+    z-index: 2; 
+    padding: 0 24px;
+    animation: fadeUp 1s ease both;
+}
+.lp-eyebrow {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.25em; 
+    text-transform: uppercase;
+    color: var(--gold-light); 
+    margin-bottom: 40px;
+}
+.lp-hero h1 {
+    font-family: var(--font-title), serif;
+    font-size: clamp(2.4rem, 5vw, 4rem); 
+    font-weight: 300; 
+    line-height: 1.2;
+    color: #fff; 
+    text-shadow: 0 2px 40px rgba(0,0,0,0.4); 
+    margin-bottom: 36px;
+}
+.lp-hero h1 em { 
+    font-style: italic; 
+    color: var(--gold-light); 
+}
+.btn-hero {
+    display: inline-block; 
+    background: transparent;
+    border: 1.5px solid var(--gold); 
+    color: var(--gold-light);
+    padding: 1.3rem 3.6rem;
+    font-family: var(--font-body), sans-serif; 
+    font-size: 1rem; 
+    font-weight: 500;
+    letter-spacing: 0.14em; 
+    text-transform: uppercase; 
+    cursor: pointer; 
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+}
+.btn-hero:hover { 
+    background: var(--gold); 
+    color: #fff; 
+}
+.lp-scroll-hint {
+    position: absolute;
+    bottom: 32px; 
+    left: 50%; 
+    transform: translateX(-50%);
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 8px;
+    color: rgba(255,255,255,0.45); font-size: 0.68rem; 
+    letter-spacing: 0.15em; 
+    text-transform: uppercase;
+    font-size: 1.2rem;
+}
+.scroll-line {
+    width: 1px; 
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scroll-drop 2s ease-in-out infinite;
+}
+
+@keyframes scroll-drop { 
+    0%,100%{
+        transform:scaleY(0.3);
+        transform-origin:top
+    } 
+    50%{
+        transform:scaleY(1)
+    } 
+}

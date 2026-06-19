@@ -1,0 +1,313 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAMESPACE: ${{ github.repository_owner }}
+  POETRY_VERSION: "1.8.2"
+
+jobs:
+
+  backend-test:
+    name: Backend — lint + alembic + pytest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: codigo-fonte/backend
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: flamboyant_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/flamboyant_test
+      TEST_DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/flamboyant_test
+      SECRET_KEY: ci-test-key
+      DEBUG: "false"
+      CORS_ORIGINS: '["http://localhost:5173"]'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Poetry ${{ env.POETRY_VERSION }}
+        run: pipx install poetry==${{ env.POETRY_VERSION }}
+
+      - name: Setup Python 3.11 (com cache Poetry)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: poetry
+          cache-dependency-path: codigo-fonte/backend/poetry.lock
+
+      - name: Install dependencies (main + dev)
+        run: poetry install --no-root --with dev
+
+      - name: Lint (ruff)
+        run: poetry run ruff check .
+
+      - name: Apply Alembic migrations
+        run: poetry run alembic upgrade head
+
+      - name: Run pytest with coverage
+        run: poetry run pytest -v --tb=short --cov=app --cov-report=xml --cov-report=term
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage-${{ github.sha }}
+          path: codigo-fonte/backend/coverage.xml
+          retention-days: 7
+          if-no-files-found: error
+
+  frontend-test:
+    name: Frontend — vitest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: codigo-fonte/frontend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20 (com cache npm)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: codigo-fonte/frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run vitest
+        run: npm run test
+
+  frontend-build:
+    name: Frontend — npm ci + vite build
+    runs-on: ubuntu-latest
+    needs: frontend-test
+    defaults:
+      run:
+        working-directory: codigo-fonte/frontend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20 (com cache npm)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: codigo-fonte/frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (vite)
+        run: npm run build
+
+      - name: Upload dist artifact (debug)
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist-${{ github.sha }}
+          path: codigo-fonte/frontend/dist
+          retention-days: 1
+
+  e2e-compose:
+    name: E2E — docker compose smoke
+    runs-on: ubuntu-latest
+    needs: [backend-test, frontend-build]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Create .env for compose
+        run: |
+          cat > .env <<'EOF'
+          POSTGRES_PASSWORD=ci-test-password
+          SECRET_KEY=ci-test-key
+          CORS_ORIGINS=["http://localhost"]
+          COOKIE_SECURE=false
+          EOF
+
+      - name: docker compose up -d --build (prod profile)
+        run: docker compose -f docker-compose.prod.yml up -d --build
+
+      - name: Wait for backend health (compose-managed, até 120s)
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 40); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' $(docker compose -f docker-compose.prod.yml ps -q backend) 2>/dev/null || echo "starting")
+            if [ "$status" = "healthy" ]; then
+              echo "✓ backend healthy após ${i} tentativas"
+              exit 0
+            fi
+            echo "  ($i/40) backend status=$status, aguardando 3s..."
+            sleep 3
+          done
+          echo "✗ backend não ficou healthy em 120s" >&2
+          docker compose -f docker-compose.prod.yml logs backend --no-color >&2
+          exit 1
+
+      - name: Validate /health payload via frontend nginx proxy
+        run: |
+          body=$(curl -fsS http://localhost/api/v1/../../health 2>/dev/null || curl -fsS http://localhost:80/health 2>/dev/null || true)
+          # frontend nginx só faz proxy de /api; /health é direto no backend (não exposto na imagem prod).
+          # Validamos via container interno.
+          docker compose -f docker-compose.prod.yml exec -T backend \
+            python -c "import urllib.request,sys,json; r=urllib.request.urlopen('http://localhost:8000/health'); d=json.loads(r.read()); sys.exit(0 if d.get('status')=='ok' else 1)"
+          echo "✓ /health respondeu status=ok"
+
+      - name: Wait for frontend health (compose-managed, até 60s)
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 20); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' $(docker compose -f docker-compose.prod.yml ps -q frontend) 2>/dev/null || echo "starting")
+            if [ "$status" = "healthy" ]; then
+              echo "✓ frontend healthy após ${i} tentativas"
+              exit 0
+            fi
+            echo "  ($i/20) frontend status=$status, aguardando 3s..."
+            sleep 3
+          done
+          echo "✗ frontend não ficou healthy em 60s" >&2
+          docker compose -f docker-compose.prod.yml logs frontend --no-color >&2
+          exit 1
+
+      - name: Smoke test login (cookies)
+        run: |
+          # cadastro + login devem retornar Set-Cookie httpOnly
+          curl -fsS -c cookies.txt -X POST http://localhost/api/v1/auth/cadastro \
+            -H "Content-Type: application/json" \
+            -d '{"nome":"E2E","email":"e2e@test.com","cpf":"11122233344","senha":"senha1234"}' \
+            > /dev/null
+          curl -fsS -c cookies.txt -X POST http://localhost/api/v1/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"email":"e2e@test.com","senha":"senha1234"}' \
+            > /dev/null
+          grep -q "flamboyant_access" cookies.txt || (echo "✗ cookie de access não foi setado" >&2 && exit 1)
+          echo "✓ cookies httpOnly setados"
+
+      - name: Capture compose logs on failure
+        if: failure()
+        run: docker compose -f docker-compose.prod.yml logs --no-color > compose.log
+
+      - name: Upload compose logs (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compose-logs-${{ github.sha }}
+          path: compose.log
+          retention-days: 3
+
+      - name: Tear down
+        if: always()
+        run: docker compose -f docker-compose.prod.yml down -v
+
+  publish-images:
+    name: CD — Publish images to GHCR
+    runs-on: ubuntu-latest
+    needs: e2e-compose
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata — backend
+        id: meta-backend
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}/flamboyant-backend
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=short
+            type=ref,event=branch
+
+      - name: Build & push backend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./codigo-fonte/backend
+          target: prod
+          push: true
+          tags: ${{ steps.meta-backend.outputs.tags }}
+          labels: ${{ steps.meta-backend.outputs.labels }}
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+
+      - name: Extract metadata — frontend
+        id: meta-frontend
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}/flamboyant-frontend
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=short
+            type=ref,event=branch
+
+      - name: Build & push frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./codigo-fonte/frontend
+          target: prod
+          push: true
+          tags: ${{ steps.meta-frontend.outputs.tags }}
+          labels: ${{ steps.meta-frontend.outputs.labels }}
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+
+      - name: Summary
+        run: |
+          {
+            echo "## Imagens publicadas"
+            echo ""
+            echo "**Backend:**"
+            echo '```'
+            echo "${{ steps.meta-backend.outputs.tags }}"
+            echo '```'
+            echo "**Frontend:**"
+            echo '```'
+            echo "${{ steps.meta-frontend.outputs.tags }}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

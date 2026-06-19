@@ -1,0 +1,158 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Lado da Imagem - Alinhamento conforme o protótipo */
+.login-image-side {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 60px;
+  color: white;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.brand-name-image {
+  position: relative;
+  z-index: 10;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.logo-text-image {
+  position: relative;
+  font-size: 3.5rem;
+  font-family: "Playfair Display", serif;
+  line-height: 1.1;
+  z-index: 10;
+  text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* Formulários */
+.login-form-side {
+  flex: 1;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 450px;
+}
+
+.welcome-title {
+  color: #b58e20;
+  font-size: 2.2rem;
+  font-family: "Playfair Display", serif;
+  margin-bottom: 10px;
+}
+
+.tab-container {
+  display: flex;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 25px;
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  color: #bbb;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.tab-button.active {
+  color: #1b5e20;
+  border-bottom: 2px solid #1b5e20;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.input-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #999;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.input-group input {
+  padding: 12px;
+  background: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  outline: none;
+}
+
+.btn-access {
+  width: 100%;
+  background-color: #1b5e20;
+  color: #b58e20;
+  border: none;
+  padding: 15px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.btn-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 25px;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+@media (max-width: 1000px) {
+  .login-image-side {
+    display: none;
+  }
+}

@@ -1,0 +1,9 @@
+services:
+  - type: web_service
+    name: flamboyant-backend
+    env: docker
+    branch: main
+    dockerfilePath: codigo-fonte/backend/Dockerfile
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health

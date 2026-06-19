@@ -1,0 +1,53 @@
+# Dependências
+codigo-fonte/frontend/node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Builds
+codigo-fonte/frontend/dist/
+codigo-fonte/backend/dist/
+
+# Lockfile do uv (projeto usa Poetry)
+codigo-fonte/backend/uv.lock
+
+# Variáveis de ambiente — locais apenas
+.env
+.env.local
+.env.*.local
+codigo-fonte/backend/.env
+codigo-fonte/frontend/.env
+
+# Bancos locais
+*.db
+*.sqlite3
+
+# Logs
+*.log
+
+# IDEs e editores
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+*.bak
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Artefatos de teste / cobertura
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+codigo-fonte/frontend/coverage/
+
+# Postman / Newman — saídas de execução
+postman/newman-results.json
+postman/newman-out*.txt
+postman/newman-final.txt

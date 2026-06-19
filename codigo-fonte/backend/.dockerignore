@@ -1,0 +1,40 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtualenvs
+.venv/
+venv/
+env/
+ENV/
+
+# Test & lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Tests não precisam ir para a imagem prod
+tests/
+
+# Env files (passados via runtime no compose/CI)
+.env
+.env.*
+
+# Git, docs e CI
+.git/
+.gitignore
+.github/
+*.md
+README*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

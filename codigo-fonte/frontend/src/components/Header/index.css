@@ -1,0 +1,96 @@
+
+#header-landingPage{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    border-bottom: 2px solid rgba(201,168,76,0.2);
+    backdrop-filter: blur(16px);
+
+
+    #navbar-landingPage{
+        background-color: rgba(255,255,255,0.08);
+
+        padding: 12px 48px;
+
+        display: flex;
+        justify-content: space-between;
+    }
+    #logo{
+        font-family: var(--font-title);
+        font-size: 16px;
+        font-weight: 300;
+        color: #fff;
+        letter-spacing: 0.08em;
+        line-height: 1.3;
+    }
+
+    #nav-items {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 4.5rem;
+
+    }
+    #reservar-btn{
+        background-color: var(--color-btn);
+        color: #fff;
+        padding: 1px 24px;
+        border:none;
+        border-radius: 4px;
+
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+        transition: all 0.3s ease;
+
+        &:hover {
+            background-color: #5e4c28;
+        }
+    }
+
+    #cliente-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    #cliente-btn,
+    #logout-btn {
+        border: none;
+        border-radius: 4px;
+        padding: 10px 16px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+
+    #cliente-btn {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    #cliente-btn:hover {
+        background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    #logout-btn {
+        background-color: #c7ab58;
+        color: #fffdfa;
+    }
+
+    #logout-btn:hover {
+        background-color: #a5852f;
+    }
+
+}

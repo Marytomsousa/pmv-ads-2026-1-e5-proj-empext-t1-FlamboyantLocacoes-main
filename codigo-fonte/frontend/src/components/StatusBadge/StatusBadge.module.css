@@ -1,0 +1,41 @@
+.badge {
+  display: inline-block;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  border: none;
+}
+
+.aguardando {
+  background: #FF7518;
+  color: #000000;
+}
+
+.aprovado {
+  background: #14532D;
+  color: #ffffff;
+}
+
+.cancelado {
+  background: #FF2C2C;
+  color: #ffffff;
+}
+
+.pendente {
+  background: #9A3412;
+  color: #000000;
+}
+
+.confirmada {
+  background: #14532D;
+  color: #ffffff;
+}
+
+.concluida {
+  background: #1E3A5F;
+  color: #ffffff;
+}

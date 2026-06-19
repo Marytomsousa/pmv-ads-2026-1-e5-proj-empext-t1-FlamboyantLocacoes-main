@@ -1,0 +1,21 @@
+.nav-item {
+    list-style: none;
+    .nav-link{
+        
+        text-decoration: none;
+        color: var(--color-text-body);
+        font-size: 16px;
+        font-weight: 500;
+
+        transition: color 0.3s ease;
+
+        &:hover, 
+        &.active {
+            color: var(--color-text-title);
+            font-weight: 700;
+            border-bottom: 2px solid var(--color-btn);
+            padding: 4px 0;
+        }
+            
+    }
+}
